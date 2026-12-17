@@ -1745,6 +1745,13 @@ export const BrilleKarteikarte = () => {
                 { vorschlaege: ENTSPIEGELUNGEN },
               )}
             </Feld>
+            {/* Einkaufspreis codiert ("00" + Cent-Betrag ohne Komma) */}
+            <Beschriftung z={10} s="5 / 6">
+              EK-Code
+            </Beschriftung>
+            <Feld z={10} s={RECHTS}>
+              {textFeld("EKCode", "EK-Code", auftrag("EKCode"), brille.EKCode)}
+            </Feld>
             <Beschriftung z={11} s="1 / 2">
               Farbe
             </Beschriftung>
