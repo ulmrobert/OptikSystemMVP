@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { zusatzleistungPreis, describe, expect, it } from "vitest";
 import {
   ACHSE_VORSCHLAEGE,
   BC_VORSCHLAEGE,
@@ -17,7 +17,18 @@ describe("Kontaktlinsen-Vorauswahl", () => {
     expect(BC_VORSCHLAEGE).toContain("8,6");
   });
   it("feste Preise", () => {
-    expect(ZUSATZLEISTUNG_PREISE.Anpasslinsen).toBe(17.9);
-    expect(ZUSATZLEISTUNG_PREISE.Anpassung).toBe(39.5);
+    expect(ZUSATZLEISTUNG_PREISE.Anpasslinsen).toBe(19);
+    expect(ZUSATZLEISTUNG_PREISE.Anpassung).toBe(49.9);
+  });
+});
+
+describe("zusatzleistungPreis", () => {
+  it("kennt die festen Preise, auch für die lange Anpassung", () => {
+    expect(zusatzleistungPreis("Anpasslinsen")).toBe(19);
+    expect(zusatzleistungPreis(" Refraktion ")).toBe(16.9);
+    expect(
+      zusatzleistungPreis("Anpassung ( Keratografie, Tränenfilmanalyse)"),
+    ).toBe(49.9);
+    expect(zusatzleistungPreis("Pflegemittel")).toBeUndefined();
   });
 });
