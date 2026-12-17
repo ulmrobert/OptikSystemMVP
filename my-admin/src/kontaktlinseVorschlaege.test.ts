@@ -1,9 +1,10 @@
-import { zusatzleistungPreis, describe, expect, it } from "vitest";
+import { describe, expect, it } from "vitest";
 import {
   ACHSE_VORSCHLAEGE,
   BC_VORSCHLAEGE,
   SPH_VORSCHLAEGE,
   ZUSATZLEISTUNG_PREISE,
+  zusatzleistungPreis,
 } from "./kontaktlinseVorschlaege";
 
 describe("Kontaktlinsen-Vorauswahl", () => {
