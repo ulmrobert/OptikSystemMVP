@@ -22,11 +22,14 @@ describe("Brillenpass", () => {
       { ...daten, kunde: { ...daten.kunde, Nachname: "M<u>ster" } },
       STANDARD_ABSENDER,
     );
-    expect(html).toContain("Brillenpass");
+    expect(html).toContain("BRILLENPASS");
     expect(html).toContain("Frau Anja M&lt;u&gt;ster");
-    expect(html).toContain("Brille vom 11.10.2026 · Auftrag 49604");
+    expect(html).toContain("11.10.2026");
     expect(html).toContain("<td>+1,25</td>");
-    expect(html).toContain("<td>106</td>");
+    expect(html).toContain("ADDITION");
+    expect(html).toContain("<td>48°</td>");
+    expect(html).toContain("R 32");
+    expect(html).toContain("<td>106°</td>");
     expect(html).toContain("Bei Verlust oder Bruch");
     expect(html).not.toContain("32 / 31,5");
     expect(html).not.toContain("Adapta");
